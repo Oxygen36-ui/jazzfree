@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Result</title>
+<style>
+  body {
+    margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+      Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+    background: #f5f7fa;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  .container {
+    max-width: 600px;
+    background: white;
+    padding: 30px 20px 40px;
+    border-radius: 12px;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+  }
+  h2 {
+    margin-bottom: 16px;
+    color: #333;
+  }
+  pre {
+    background: #eef2f7;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: left;
+    max-height: 300px;
+    overflow-y: auto;
+    font-size: 0.9rem;
+    color: #2d2d2d;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+  p {
+    font-size: 1.1rem;
+    margin-top: 20px;
+  }
+  a.whatsapp-link {
+    display: inline-block;
+    font-weight: 600;
+    margin: 24px 0 12px;
+    text-decoration: none;
+    color: #25d366;
+    font-size: 1.2rem;
+  }
+  a.whatsapp-link:hover {
+    text-decoration: underline;
+  }
+  a.start-again {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 12px 20px;
+    font-weight: 600;
+    color: white;
+    background-color: #0052cc;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: background-color 0.3s ease;
+  }
+  a.start-again:hover {
+    background-color: #003d99;
+  }
+  footer {
+    margin-top: 36px;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+  }
+  footer h3 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 16px;
+  }
+  .footer-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .btn {
+    flex: 1 1 120px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    text-decoration: none;
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-sizing: border-box;
+    user-select: none;
+    transition: background-color 0.3s ease;
+  }
+  .btn-telega {
+    background: #0088cc;
+  }
+  .btn-telega:hover {
+    background: #006699;
+  }
+  .btn-whatsapp {
+    background: #25d366;
+  }
+  .btn-whatsapp:hover {
+    background: #1ebd5a;
+  }
+  .btn-refresh {
+    background: #666;
+  }
+  .btn-refresh:hover {
+    background: #444;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>Offer Acceptance Response:</h2>
+  <pre>{{ response | tojson(indent=2) }}</pre>
+  <p>Process complete.</p>
+  <p><strong>JOIN OUR WHATSAPP GROUP FOR MORE TRICKS</strong></p>
+  <p>Link:</p>
+  <a href="https://whatsapp.com/channel/0029VaCl8iyKGGGCYwQDcq2f?mode=ac_t" target="_blank" class="whatsapp-link">WhatsApp Group</a>
+  <br />
+  <a href="{{ url_for('parent_msisdn') }}" class="start-again">Start Again</a>
+</div>
+
+<footer>
+  <h3>PROVIDED BY ATEEQ MALIK</h3>
+  <div class="footer-buttons">
+    <a href="https://t.me/nkkingfreeinternet" target="_blank" rel="noopener" class="btn btn-telega" aria-label="Telegram">
+      &#128187; Telegram
+    </a>
+    <a href="https://whatsapp.com/channel/0029VbB8dAz1NCrbfoEsgB0N" target="_blank" rel="noopener" class="btn btn-whatsapp" aria-label="WhatsApp">
+      &#128221; WhatsApp
+    </a>
+    <button class="btn btn-refresh" onclick="location.reload()" aria-label="Refresh page">
+      &#x21bb; Refresh
+    </button>
+  </div>
+</footer>
+</body>
+</html>
